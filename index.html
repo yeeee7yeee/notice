@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>福建中医药大学教务处公示信息动态网页</title>
+  <style>
+    :root {
+      --bg-1: #f4eee2;
+      --bg-2: #edf5ee;
+      --panel: rgba(255, 252, 246, 0.9);
+      --panel-strong: rgba(255, 255, 255, 0.92);
+      --text: #1f2b22;
+      --muted: #5d6a60;
+      --line: rgba(30, 68, 44, 0.12);
+      --brand: #1f6140;
+      --brand-2: #b36b2c;
+      --brand-soft: #e3efe5;
+      --shadow: 0 18px 44px rgba(30, 45, 34, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(179, 107, 44, 0.18), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(31, 97, 64, 0.16), transparent 26%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, #f8f1e8);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 28px auto 48px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(255, 248, 239, 0.96), rgba(237, 246, 238, 0.92));
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      right: -80px;
+      top: -90px;
+      background: rgba(31, 97, 64, 0.08);
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      left: -70px;
+      bottom: -120px;
+      background: rgba(179, 107, 44, 0.08);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.08;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--brand);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+
+    .section p {
+      margin: 6px 0;
+      color: var(--muted);
+    }
+
+    .section a,
+    .card a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .section a:hover,
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr 0.9fr 0.8fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .control input,
+    .control select {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-strong);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .control input:focus,
+    .control select:focus {
+      border-color: rgba(31, 97, 64, 0.5);
+      box-shadow: 0 0 0 4px rgba(31, 97, 64, 0.08);
+    }
+
+    .summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--panel-strong);
+      box-shadow: 0 16px 36px rgba(30, 45, 34, 0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 42px rgba(30, 45, 34, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .serial {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .date {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f5e4d2;
+      color: var(--brand-2);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pagination button {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel-strong);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.16s ease;
+    }
+
+    .pagination button:hover:not(:disabled) {
+      border-color: rgba(31, 97, 64, 0.35);
+      color: var(--brand);
+    }
+
+    .pagination button.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .pagination button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .empty {
+      padding: 28px 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(31, 97, 64, 0.25);
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 18px, 1180px);
+        margin-top: 18px;
+      }
+
+      .hero,
+      .section {
+        padding: 18px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-bar,
+      .card-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">数据驱动页面</div>
+      <h1>福建中医药大学教务处公示信息</h1>
+      <p>
+        动态页面支持关键词搜索、年份筛选、排序与前端分页。
+      </p>
+      <div class="stats">
+        <article class="stat">
+          <strong>栏目</strong>
+          <span>公示</span>
+        </article>
+        <article class="stat">
+          <strong>位置</strong>
+          <span>教务信息</span>
+        </article>
+        <article class="stat">
+          <strong>总记录</strong>
+          <span>84</span>
+        </article>
+        <article class="stat">
+          <strong>总页数</strong>
+          <span>6</span>
+        </article>
+        <article class="stat">
+          <strong>每页记录</strong>
+          <span>14</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>动态筛选</h2>
+      <div class="toolbar">
+        <div class="control">
+          <label for="searchInput">关键词搜索</label>
+          <input id="searchInput" type="text" placeholder="输入标题关键词">
+        </div>
+        <div class="control">
+          <label for="yearFilter">年份筛选</label>
+          <select id="yearFilter">
+            <option value="all">全部年份</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="sortOrder">排序方式</label>
+          <select id="sortOrder">
+            <option value="desc">日期从新到旧</option>
+            <option value="asc">日期从旧到新</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="pageSize">每页显示</label>
+          <select id="pageSize">
+            <option value="5">5 条</option>
+            <option value="10">10 条</option>
+            <option value="14" selected>14 条</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <div id="resultSummary">正在加载数据...</div>
+        <div>前端动态渲染，无需后端</div>
+      </div>
+
+      <div id="cards" class="cards"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+  </main>
+
+  <script>
+    const announcements = [
+      {
+        date: "2025-12-24",
+        title: "福建中医药大学关于林珅灏同学转学（转入）的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/1224/c955a110469/page.htm"
+      },
+      {
+        date: "2025-07-17",
+        title: "关于全国高等医药教育“十五五”规划教材（第一批）主编、副主编、编委申报推荐的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0717/c955a106712/page.htm"
+      },
+      {
+        date: "2025-07-10",
+        title: "关于高等教育出版社“十五五”医学高等教育本科规划教材（中医药类、中西医结合类）推荐遴选的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0710/c955a106658/page.htm"
+      },
+      {
+        date: "2025-06-25",
+        title: "关于“人工智能赋能教学改革”试点课程立项的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0625/c955a106266/page.htm"
+      },
+      {
+        date: "2025-06-24",
+        title: "关于推荐陈艳华同志申报2025年度校优秀教育工作者的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0624/c955a106252/page.htm"
+      },
+      {
+        date: "2025-06-16",
+        title: "关于第二批校级课程思政示范教师评选结果的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0616/c955a106089/page.htm"
+      },
+      {
+        date: "2025-06-16",
+        title: "福建中医药大学关于首批微专业立项建设项目和培育项目名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0616/c955a106088/page.htm"
+      },
+      {
+        date: "2025-05-08",
+        title: "关于全国中医药行业高等教育“十五五”规划教材编写人员补申报的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0507/c955a104933/page.htm"
+      },
+      {
+        date: "2025-05-07",
+        title: "关于2024级罗煜潇等842位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0507/c955a104942/page.htm"
+      },
+      {
+        date: "2025-05-07",
+        title: "关于中国医学教育虚拟仿真案例库主编、副主编、编者申报推荐的补公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0507/c955a104921/page.htm"
+      },
+      {
+        date: "2025-04-22",
+        title: "关于中国医学教育虚拟仿真案例库主编、副主编、编者申报推荐的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0422/c955a104197/page.htm"
+      },
+      {
+        date: "2025-03-27",
+        title: "关于李思燥等4位退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0327/c955a103143/page.htm"
+      },
+      {
+        date: "2025-03-19",
+        title: "关于国家卫生健康委员会“十五五”规划教材暨第五轮全国高等学校中医药教育(本科)规划教材主编、副主编、编者申报推荐的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0318/c955a102866/page.htm"
+      },
+      {
+        date: "2025-02-24",
+        title: "关于全国高等医学院校规划教材暨预防医学专业实践指导系列教材副主编、编委推荐遴选的公示",
+        url: "https://jwc.fjtcm.edu.cn/2025/0224/c955a102048/page.htm"
+      },
+      {
+        date: "2024-12-24",
+        title: "教务处关于2024年部分教学工作业绩工作量的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/1224/c955a101277/page.htm"
+      },
+      {
+        date: "2024-12-23",
+        title: "关于全国中医药行业高等教育“十五五” 规划教材推荐遴选的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/1223/c955a101256/page.htm"
+      },
+      {
+        date: "2024-10-16",
+        title: "关于黄可锨、魏焘颖2位退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/1016/c955a99781/page.htm"
+      },
+      {
+        date: "2024-10-12",
+        title: "关于2024年度临床类校级一流本科课程立项的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/1012/c955a99508/page.htm"
+      },
+      {
+        date: "2024-09-23",
+        title: "关于申报“2024年儿童中医药知识启蒙作品征集活动”的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0923/c955a99131/page.htm"
+      },
+      {
+        date: "2024-09-19",
+        title: "关于宋嘉鑫等4位退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0919/c955a99089/page.htm"
+      },
+      {
+        date: "2024-09-19",
+        title: "关于叶月等169位同学转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0919/c955a99088/page.htm"
+      },
+      {
+        date: "2024-09-19",
+        title: "关于2024年度教学基地先进带教科室（集体）、优秀（临床）带教教师和优秀（临床）教学管理工作者名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0919/c955a99076/page.htm"
+      },
+      {
+        date: "2024-09-18",
+        title: "福建中医药大学2025年优秀应届本科毕业生推荐免试攻读研究生名单公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0918/c955a99069/page.htm"
+      },
+      {
+        date: "2024-07-04",
+        title: "关于科学出版社“十四五”普通高等教育临床医学专业案例版第4轮规划教材主编、副主编、编委及医学专业数字教材的申报遴选公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0704/c955a97933/page.htm"
+      },
+      {
+        date: "2024-07-04",
+        title: "关于高等教育出版社医学技术类系列新形态教材主编、副主编、编者的申报遴选公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0704/c955a97932/page.htm"
+      },
+      {
+        date: "2024-06-05",
+        title: "关于2023级黄开悦等784位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0605/c955a96902/page.htm"
+      },
+      {
+        date: "2024-05-31",
+        title: "关于全国高等医学教育护理学类专业课程思政案例库主编、副主编及编委的遴选公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0531/c955a96837/page.htm"
+      },
+      {
+        date: "2024-04-11",
+        title: "关于邓怡等4位退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0411/c955a95513/page.htm"
+      },
+      {
+        date: "2024-01-10",
+        title: "关于申报科学出版社行业规划教材《中医药学概论》编委名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2024/0110/c955a93028/page.htm"
+      },
+      {
+        date: "2023-12-20",
+        title: "关于推荐申报第三批国家级一流本科课程的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/1220/c955a90731/page.htm"
+      },
+      {
+        date: "2023-09-28",
+        title: "福建中医药大学关于林圣杰同学转学（转出）的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0928/c955a80134/page.htm"
+      },
+      {
+        date: "2023-09-28",
+        title: "关于退役学生杨振帆转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0928/c955a80133/page.htm"
+      },
+      {
+        date: "2023-09-27",
+        title: "关于包智文等7位退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0927/c955a80113/page.htm"
+      },
+      {
+        date: "2023-09-20",
+        title: "福建中医药大学2024年优秀应届本科毕业生推荐免试攻读研究生名单公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0920/c955a79969/page.htm"
+      },
+      {
+        date: "2023-09-14",
+        title: "关于姚少锋退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0914/c955a79843/page.htm"
+      },
+      {
+        date: "2023-09-14",
+        title: "关于叶子等181位同学转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0913/c955a79839/page.htm"
+      },
+      {
+        date: "2023-09-07",
+        title: "关于王轩志等3名退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0907/c955a79766/page.htm"
+      },
+      {
+        date: "2023-09-07",
+        title: "关于申报人民卫生出版社全国高等学校五年制本科临床医学专业第十轮规划教材增补编委名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0907/c955a79763/page.htm"
+      },
+      {
+        date: "2023-07-03",
+        title: "关于申报科学出版社“十四五”第二批普通高等教育本科规划教材的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0703/c955a73126/page.htm"
+      },
+      {
+        date: "2023-05-19",
+        title: "福建中医药大学关于李儒乐同学转学（转出）的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0522/c955a71896/page.htm"
+      },
+      {
+        date: "2023-05-08",
+        title: "关于2022级郑家侦等695位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0508/c955a59367/page.htm"
+      },
+      {
+        date: "2023-04-20",
+        title: "关于王春娥增补编委的申报公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0420/c955a59366/page.htm"
+      },
+      {
+        date: "2023-03-27",
+        title: "关于陈林增补编委申报公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0327/c955a59365/page.htm"
+      },
+      {
+        date: "2023-03-24",
+        title: "关于汪民等4名退役学生转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0324/c955a59364/page.htm"
+      },
+      {
+        date: "2023-03-16",
+        title: "关于陈红增补公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0316/c955a59363/page.htm"
+      },
+      {
+        date: "2023-03-10",
+        title: "关于马少丹增补公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0310/c955a59362/page.htm"
+      },
+      {
+        date: "2023-02-14",
+        title: "全国中医药行业高等教育“十四五”规划教材（第二批）《药学文献检索》增补名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0214/c955a59361/page.htm"
+      },
+      {
+        date: "2023-02-13",
+        title: "中国中医药出版社十四五规划教材第二批《大学生就业指导》增补公示",
+        url: "https://jwc.fjtcm.edu.cn/2023/0213/c955a59360/page.htm"
+      },
+      {
+        date: "2022-12-23",
+        title: "关于申报中国中医药出版社《运动医学》增补编委公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1223/c955a59359/page.htm"
+      },
+      {
+        date: "2022-12-20",
+        title: "申报中国中医药出版社全国中医药行业高等教育“十四五”规划教材增补编委名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1220/c955a59358/page.htm"
+      },
+      {
+        date: "2022-12-15",
+        title: "关于申报中国中医药出版社增补编委名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1215/c955a19302/page.htm"
+      },
+      {
+        date: "2022-11-21",
+        title: "关于申报人民卫生出版社全国高等学校五年制本科临床医学专业第十轮规划教材主编、副主编及编者推荐名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1121/c955a19296/page.htm"
+      },
+      {
+        date: "2022-11-21",
+        title: "关于申报人民卫生出版社“十四五”中西医结合类专业规划教材增补编委名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1121/c955a19294/page.htm"
+      },
+      {
+        date: "2022-10-21",
+        title: "关于朱舒斌等2名退役学生转专业 审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1021/c955a19291/page.htm"
+      },
+      {
+        date: "2022-10-10",
+        title: "关于申报人民卫生出版社“中西医结合类专业课程思政教学案例集”增补编委名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1010/c955a19288/page.htm"
+      },
+      {
+        date: "2022-10-09",
+        title: "关于申报人民卫生出版社“十四五”规划教材第四轮全国高等学校中医药教育教材（第二批）增补编委名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/1009/c955a19287/page.htm"
+      },
+      {
+        date: "2022-06-27",
+        title: "2022-2023学年教材计划公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/0627/c955a19285/page.htm"
+      },
+      {
+        date: "2022-06-07",
+        title: "“健康服务与管理专业”规划教材主编、副主编、编委推荐名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/0607/c955a19282/page.htm"
+      },
+      {
+        date: "2022-06-06",
+        title: "关于2021级唐昆等704位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/0606/c955a19281/page.htm"
+      },
+      {
+        date: "2022-06-01",
+        title: "关于申报中国医药科技出版社“普通高等中医药院校药学类专业第三轮教材”修订编写推荐名单公示",
+        url: "https://jwc.fjtcm.edu.cn/2022/0601/c955a19277/page.htm"
+      },
+      {
+        date: "2021-05-17",
+        title: "关于2020级黄淑妃等688位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2021/0517/c955a19506/page.htm"
+      },
+      {
+        date: "2020-12-11",
+        title: "关于中国中医药出版社开展“2020年万名学子教材捐助”推荐名单的公示",
+        url: "https://jwc.fjtcm.edu.cn/2020/1211/c955a19503/page.htm"
+      },
+      {
+        date: "2020-05-26",
+        title: "关于2019级曾志杭等684位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2020/0526/c955a19501/page.htm"
+      },
+      {
+        date: "2019-04-29",
+        title: "关于2018级何勋涛等677位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2019/0429/c955a19500/page.htm"
+      },
+      {
+        date: "2018-12-21",
+        title: "福建中医药大学省级创新创业教育改革项目结项审核结果公示",
+        url: "https://jwc.fjtcm.edu.cn/2018/1221/c955a19499/page.htm"
+      },
+      {
+        date: "2018-11-27",
+        title: "福建中医药大学2017-2018年度校外实践基地评选结果公示",
+        url: "https://jwc.fjtcm.edu.cn/2018/1127/c955a19498/page.htm"
+      },
+      {
+        date: "2018-06-12",
+        title: "关于2017级叶英菱等284位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2018/0612/c955a19497/page.htm"
+      },
+      {
+        date: "2017-09-21",
+        title: "福建中医药大学2018年优秀应届本科毕业生推荐免试攻读硕士学位研究生名单公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0921/c955a19496/page.htm"
+      },
+      {
+        date: "2017-07-13",
+        title: "2017年新专业申报公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0713/c955a19495/page.htm"
+      },
+      {
+        date: "2017-07-13",
+        title: "关于2017年校级创新创业教育改革项目拟立项并推荐申报省级立项的公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0713/c955a19494/page.htm"
+      },
+      {
+        date: "2017-07-11",
+        title: "关于杨雪琳等75位同学转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0711/c955a19485/page.htm"
+      },
+      {
+        date: "2017-06-28",
+        title: "福建中医药大学关于王亚宁同学转学的公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0628/c955a19482/page.htm"
+      },
+      {
+        date: "2017-06-23",
+        title: "福建中医药大学关于徐步同学转学的公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0623/c955a19479/page.htm"
+      },
+      {
+        date: "2017-06-05",
+        title: "关于2016级徐怀等273位同学报名特色选修模块情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0605/c955a19477/page.htm"
+      },
+      {
+        date: "2017-05-16",
+        title: "关于推荐申报2017年福建省精品在线开放课程立项建设课程的公示",
+        url: "https://jwc.fjtcm.edu.cn/2017/0516/c955a19475/page.htm"
+      },
+      {
+        date: "2016-12-28",
+        title: "福建中医药大学校外实践基地2015-2016评优对象公示",
+        url: "https://jwc.fjtcm.edu.cn/2016/1228/c955a19473/page.htm"
+      },
+      {
+        date: "2016-09-22",
+        title: "福建中医药大学2017年优秀应届本科毕业生推荐免试攻读硕士学位研究生名单公示",
+        url: "https://jwc.fjtcm.edu.cn/2016/0922/c955a19435/page.htm"
+      },
+      {
+        date: "2016-07-21",
+        title: "关于曹前等102位同学转专业审批情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2016/0721/c955a19432/page.htm"
+      },
+      {
+        date: "2016-07-18",
+        title: "关于2016年福建省高校精品在线课程申报推荐情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2016/0718/c955a19429/page.htm"
+      },
+      {
+        date: "2016-05-13",
+        title: "2015年度本科学生创新学分认定结果公示",
+        url: "https://jwc.fjtcm.edu.cn/2016/0513/c955a19426/page.htm"
+      },
+      {
+        date: "2015-11-26",
+        title: "关于2015年慕课（MOOC）/SPOC课程试点立项建设的公示",
+        url: "https://jwc.fjtcm.edu.cn/2015/1126/c955a19423/page.htm"
+      },
+      {
+        date: "2015-11-23",
+        title: "关于推荐申报2015年福建省高等学校创新创业教育改革项目的公示",
+        url: "https://jwc.fjtcm.edu.cn/2015/1123/c955a19420/page.htm"
+      },
+      {
+        date: "2015-08-26",
+        title: "关于吴侃等110位同学申请转专业复审情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2015/0826/c955a19417/page.htm"
+      },
+      {
+        date: "2014-11-20",
+        title: "关于2013-2014年度实践基地先进集体、先进个人评审情况的公示",
+        url: "https://jwc.fjtcm.edu.cn/2014/1120/c955a19414/page.htm"
+      }
+    ];
+
+    const state = {
+      keyword: "",
+      year: "all",
+      sort: "desc",
+      page: 1,
+      pageSize: 14
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const yearFilter = document.getElementById("yearFilter");
+    const sortOrder = document.getElementById("sortOrder");
+    const pageSize = document.getElementById("pageSize");
+    const cards = document.getElementById("cards");
+    const pagination = document.getElementById("pagination");
+    const resultSummary = document.getElementById("resultSummary");
+
+    function initYears() {
+      const years = [...new Set(announcements.map(item => item.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
+      years.forEach(year => {
+        const option = document.createElement("option");
+        option.value = year;
+        option.textContent = year + " 年";
+        yearFilter.appendChild(option);
+      });
+    }
+
+    function getFilteredData() {
+      const keyword = state.keyword.trim().toLowerCase();
+      let list = announcements.filter(item => {
+        const byKeyword = !keyword || item.title.toLowerCase().includes(keyword);
+        const byYear = state.year === "all" || item.date.startsWith(state.year);
+        return byKeyword && byYear;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "asc") {
+          return a.date.localeCompare(b.date);
+        }
+        return b.date.localeCompare(a.date);
+      });
+
+      return list;
+    }
+
+    function renderCards(list) {
+      cards.innerHTML = "";
+
+      if (!list.length) {
+        cards.innerHTML = '<div class="empty">没有匹配到结果，请调整关键词或筛选条件。</div>';
+        return;
+      }
+
+      const start = (state.page - 1) * state.pageSize;
+      const currentPageData = list.slice(start, start + state.pageSize);
+
+      currentPageData.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="serial">NO.${String(start + index + 1).padStart(2, "0")}</span>
+            <span class="date">${item.date}</span>
+          </div>
+          <h3><a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a></h3>
+          <p>点击标题可进入原始详情页查看正文内容和附件。</p>
+        `;
+        cards.appendChild(card);
+      });
+    }
+
+    function renderPagination(totalItems) {
+      pagination.innerHTML = "";
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+
+      const prev = document.createElement("button");
+      prev.textContent = "上一页";
+      prev.disabled = state.page === 1;
+      prev.addEventListener("click", () => {
+        state.page -= 1;
+        render();
+      });
+      pagination.appendChild(prev);
+
+      for (let i = 1; i <= totalPages; i += 1) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        if (i === state.page) {
+          btn.className = "active";
+        }
+        btn.addEventListener("click", () => {
+          state.page = i;
+          render();
+        });
+        pagination.appendChild(btn);
+      }
+
+      const next = document.createElement("button");
+      next.textContent = "下一页";
+      next.disabled = state.page === totalPages;
+      next.addEventListener("click", () => {
+        state.page += 1;
+        render();
+      });
+      pagination.appendChild(next);
+    }
+
+    function renderSummary(totalItems) {
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+      resultSummary.textContent = `当前匹配 ${totalItems} 条，正在显示第 ${state.page} / ${totalPages} 页。`;
+    }
+
+    function render() {
+      const list = getFilteredData();
+      const totalPages = Math.max(1, Math.ceil(list.length / state.pageSize));
+      if (state.page > totalPages) {
+        state.page = totalPages;
+      }
+      renderSummary(list.length);
+      renderCards(list);
+      renderPagination(list.length);
+    }
+
+    searchInput.addEventListener("input", event => {
+      state.keyword = event.target.value;
+      state.page = 1;
+      render();
+    });
+
+    yearFilter.addEventListener("change", event => {
+      state.year = event.target.value;
+      state.page = 1;
+      render();
+    });
+
+    sortOrder.addEventListener("change", event => {
+      state.sort = event.target.value;
+      state.page = 1;
+      render();
+    });
+
+    pageSize.addEventListener("change", event => {
+      state.pageSize = Number(event.target.value);
+      state.page = 1;
+      render();
+    });
+
+    initYears();
+    render();
+  </script>
+</body>
+</html>
